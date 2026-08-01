@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Saved Properties — Rental Pro Forma</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { padding: 24px; max-width: 1400px; margin: 0 auto; }
+    h1 { font-size: 22px; margin-bottom: 16px; }
+    .scroll { overflow-x: auto; }
+    table.grid { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    table.grid th, table.grid td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+    table.grid th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .05em; cursor: pointer; user-select: none; }
+    table.grid th:hover { color: var(--text); }
+    table.grid th.first, table.grid td.first { text-align: left; white-space: normal; min-width: 220px; }
+    table.grid tbody tr:hover { background: var(--surface-2); }
+    table.grid th.sorted::after { content: ' ▾'; color: var(--accent); }
+    table.grid th.sorted.asc::after { content: ' ▴'; }
+    .sbs { display: grid; gap: 12px; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); overflow-x: auto; }
+    .sbs .col { border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; background: var(--surface); }
+    .sbs .col h3 { font-size: 13px; margin: 0 0 10px; }
+    .empty { color: var(--muted); padding: 40px; text-align: center; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+  <div class="actions" style="margin-bottom:16px">
+    <h1 style="margin:0">Saved Properties</h1>
+    <div class="spacer"></div>
+    <button id="export">Export CSV</button>
+  </div>
+
+  <div class="card">
+    <div class="scroll"><table class="grid" id="grid"></table></div>
+    <div class="empty" id="empty" hidden>Nothing saved yet. Analyze a listing and hit Save.</div>
+  </div>
+
+  <div class="card" id="sbsCard" hidden>
+    <h2>Side by side</h2>
+    <div class="sbs" id="sbs"></div>
+  </div>
+
+  <script type="module" src="compare.js"></script>
+</body>
+</html>

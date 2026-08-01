@@ -1,0 +1,10 @@
+{
+  "name": "rental-calc-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that computes rental pro formas from listing pages. No build step.",
+  "scripts": {
+    "test": "node --test 'test/*.test.js'"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "Rental Pro Forma",
+  "version": "0.1.0",
+  "description": "Analyzes rental profitability of the listing you're looking at.",
+  "permissions": ["sidePanel", "storage", "tabs", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Rental Pro Forma"
+  },
+  "side_panel": {
+    "default_path": "src/panel.html"
+  },
+  "options_page": "src/options.html"
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rental Pro Forma</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="card">
+    <div class="actions">
+      <div style="min-width:0">
+        <h1 id="address">Rental Pro Forma</h1>
+        <div class="note" id="status">Open a listing to begin.</div>
+      </div>
+      <div class="spacer"></div>
+      <button id="analyze" class="primary">Analyze</button>
+    </div>
+    <div id="error" class="err" style="margin-top:8px"></div>
+  </div>
+
+  <div id="app" hidden>
+    <div class="card">
+      <h2>Returns</h2>
+      <div class="metrics" id="metrics"></div>
+      <div id="scenario" class="note" style="margin-top:8px"></div>
+      <div id="warnings" class="warn" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Purchase &amp; Financing</h2>
+      <div id="financing"></div>
+    </div>
+
+    <div class="card">
+      <h2>Units &amp; Rent</h2>
+      <div id="units"></div>
+      <button id="addUnit" class="link">+ Add unit</button>
+    </div>
+
+    <div class="card">
+      <h2>Operating Expenses</h2>
+      <div id="expenses"></div>
+    </div>
+
+    <div class="card">
+      <h2>Monthly Breakdown</h2>
+      <table class="breakdown" id="breakdown"></table>
+    </div>
+
+    <div class="card">
+      <h2>Notes</h2>
+      <textarea id="notes" rows="3" style="width:100%" placeholder="Anything worth remembering about this one…"></textarea>
+      <div class="actions" style="margin-top:8px">
+        <button id="save" class="primary">Save property</button>
+        <button id="compare">Compare all</button>
+        <div class="spacer"></div>
+        <button id="options" class="link">Settings</button>
+      </div>
+      <div class="note" id="saveNote" style="margin-top:6px"></div>
+    </div>
+  </div>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

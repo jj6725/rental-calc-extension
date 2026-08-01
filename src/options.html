@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rental Pro Forma — Settings</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body { padding: 24px; max-width: 640px; margin: 0 auto; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    .row > label { flex: 1; }
+    input[type="text"], input[type="password"], select { width: 260px; text-align: left; }
+    input.amt { width: 120px; }
+  </style>
+</head>
+<body>
+  <h1>Settings</h1>
+  <p class="note">These are the defaults every new analysis starts from. Any field can still be edited per property.</p>
+
+  <div class="card">
+    <h2>Financing</h2>
+    <div class="row"><label>Down payment <span class="note">%</span></label><input id="downPct" class="amt"></div>
+    <div class="row"><label>Interest rate <span class="note">%</span></label><input id="interestRate" class="amt"></div>
+    <div class="row"><label>Loan term <span class="note">years</span></label><input id="termYears" class="amt"></div>
+    <div class="row"><label>Closing costs <span class="note">% of price</span></label><input id="closingCostsPct" class="amt"></div>
+    <div class="row"><label>PMI rate <span class="note">% of loan/yr, applied only below 20% down</span></label><input id="pmiAnnualRate" class="amt"></div>
+  </div>
+
+  <div class="card">
+    <h2>Carrying Costs</h2>
+    <div class="row"><label>Property tax <span class="note">% of price/yr — a listing's stated tax overrides this</span></label><input id="propertyTaxPct" class="amt"></div>
+    <div class="row"><label>Hazard insurance <span class="note">% of price/yr</span></label><input id="hazardInsurancePct" class="amt"></div>
+    <div class="row"><label>Home insurance <span class="note">$/month</span></label><input id="monthlyHomeInsurance" class="amt"></div>
+  </div>
+
+  <div class="card">
+    <h2>Reserves</h2>
+    <div class="row"><label>Vacancy <span class="note">% of gross rent</span></label><input id="vacancyPct" class="amt"></div>
+    <div class="row"><label>Maintenance <span class="note">% of gross rent</span></label><input id="maintenancePct" class="amt"></div>
+  </div>
+
+  <div class="card">
+    <h2>Owner-Paid Utilities <span class="note">$/month</span></h2>
+    <div id="utilities"></div>
+  </div>
+
+  <div class="card">
+    <h2>LLM Backend</h2>
+    <div class="row">
+      <label>Provider</label>
+      <select id="provider">
+        <option value="ollama">Ollama (local)</option>
+        <option value="anthropic">Anthropic API</option>
+        <option value="openai">OpenAI-compatible endpoint</option>
+      </select>
+    </div>
+
+    <div data-provider="ollama">
+      <div class="row"><label>Base URL</label><input id="ollamaUrl" type="text"></div>
+      <div class="row"><label>Model</label><input id="ollamaModel" type="text"></div>
+      <p class="note">Ollama must allow requests from the extension:<br>
+        <code>OLLAMA_ORIGINS="chrome-extension://*" ollama serve</code></p>
+    </div>
+
+    <div data-provider="anthropic">
+      <div class="row"><label>API key</label><input id="anthropicKey" type="password"></div>
+      <div class="row"><label>Model</label><input id="anthropicModel" type="text"></div>
+      <p class="note">The key is stored in extension local storage on this machine.</p>
+    </div>
+
+    <div data-provider="openai">
+      <div class="row"><label>Base URL <span class="note">must include /v1</span></label><input id="openaiUrl" type="text" placeholder="http://localhost:1234/v1"></div>
+      <div class="row"><label>API key <span class="note">optional for local servers</span></label><input id="openaiKey" type="password"></div>
+      <div class="row"><label>Model <span class="note">the identifier shown in your server's model list</span></label><input id="openaiModel" type="text"></div>
+      <p class="note">LM Studio: start the server on the Developer tab and turn on <strong>Enable CORS</strong>,
+        otherwise the browser blocks the request before it reaches the model.</p>
+    </div>
+
+    <div class="row"><label>Auto-analyze recognized listing pages</label><input id="autoAnalyze" type="checkbox" style="width:auto"></div>
+    <div class="row">
+      <label>Expand "see all details" before reading
+        <span class="note">Off by default. Hidden MLS details are already read without clicking; this only
+        helps portals that don't render them until opened. It visibly expands sections, and on some sites
+        a toggle turns out to be navigation — analysis is abandoned if the page moves.</span></label>
+      <input id="expandDetails" type="checkbox" style="width:auto">
+    </div>
+
+    <div class="actions" style="margin-top:8px">
+      <button id="test">Test connection</button>
+    </div>
+    <div id="testResult" class="note" style="margin-top:8px; white-space:pre-wrap"></div>
+  </div>
+
+  <div class="actions">
+    <button id="save" class="primary">Save settings</button>
+    <button id="reset">Reset to defaults</button>
+    <span id="saved" class="note"></span>
+  </div>
+
+  <script type="module" src="options.js"></script>
+</body>
+</html>
